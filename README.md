@@ -26,3 +26,10 @@ VM disks, ISO installers, passwords, and temporary rendering files are excluded 
 - [Procedure, results, and screenshots](Week7/lab_notes.md)
 
 DNS, Apache, DHCP and encrypted FTP were configured and verified in the Ubuntu VM. The exact lab subnet was demonstrated on an isolated network inside Ubuntu.
+
+## Week 10 - Ubuntu firewall and VPN adaptation
+
+- [Completed lab, script, and evidence](Week10/README.md)
+- [Procedure and verification results](Week10/lab_notes.md)
+
+The Windows-only guide was adapted to Ubuntu at the student's request. Scoped UFW rules and an isolated WireGuard tunnel were tested, then the temporary lab network was removed. The VM's original firewall rules and services remain intact.

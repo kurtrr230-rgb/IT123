@@ -1,0 +1,15 @@
+Mon Oct 12 05:56:10 AM UTC 2026
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s3           UP             10.0.2.15/24 metric 100 fd17:625c:f037:2:a00:27ff:fe30:e4a2/64 fe80::a00:27ff:fe30:e4a2/64 
+br-lab           DOWN           192.168.1.150/24 
+default via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100 
+10.0.2.0/24 dev enp0s3 proto kernel scope link src 10.0.2.15 metric 100 
+10.0.2.2 dev enp0s3 proto dhcp scope link src 10.0.2.15 metric 100 
+172.20.10.1 via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100 
+192.168.1.0/24 dev br-lab proto kernel scope link src 192.168.1.150 linkdown 
+active
+active
+active
+active
+active
+/usr/bin/wg

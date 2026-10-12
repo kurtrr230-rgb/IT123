@@ -1,0 +1,86 @@
+=== SETUP: ISOLATED CLIENT NETWORK ===
+Mon Oct 12 06:04:49 AM UTC 2026
+w10under0@if14   UP             198.18.10.1/30 fe80::1c30:e5ff:fe10:7c0/64 
+w10under1@if15   UP             198.18.10.2/30 fe80::3c1a:d0ff:fe3f:1aea/64 
+WEEK10_INBOUND_OK
+WEEK10_OUTBOUND_OK
+=== TASK 1A: INBOUND FIREWALL RULE ===
+curl: (28) Connection timed out after 2006 milliseconds
+Inbound before allow rule: BLOCKED AS EXPECTED
+Rule added
+Inbound rule configuration:
+[10] 198.18.10.1 18080/tcp on w10under0 ALLOW IN    198.18.10.2               
+WEEK10_INBOUND_OK
+Inbound with allow rule: SUCCESS
+Rule deleted
+curl: (28) Connection timed out after 2002 milliseconds
+Inbound after disabling allow rule: BLOCKED AS EXPECTED
+=== TASK 1B: OUTBOUND FIREWALL RULE ===
+WEEK10_OUTBOUND_OK
+Rule added
+Outbound rule configuration:
+[10] 198.18.10.2 18081/tcp      DENY OUT    Anywhere on w10under0      (out)
+curl: (28) Connection timed out after 2006 milliseconds
+Outbound with scoped deny: BLOCKED AS EXPECTED
+Outbound deny rule enabled: access blocked without changing the system-wide outgoing policy.
+Rule deleted
+WEEK10_OUTBOUND_OK
+Outbound deny rule disabled: access restored.
+=== TASK 2: WIREGUARD VPN ===
+Rule added
+Rule added
+curl: (7) Failed to connect to 10.77.10.1 port 18082 after 0 ms: Could not connect to server
+Protected resource before VPN connection: BLOCKED AS EXPECTED
+PING 10.77.10.1 (10.77.10.1) 56(84) bytes of data.
+64 bytes from 10.77.10.1: icmp_seq=1 ttl=64 time=12.4 ms
+64 bytes from 10.77.10.1: icmp_seq=2 ttl=64 time=4.88 ms
+
+--- 10.77.10.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 4.881/8.618/12.355/3.737 ms
+WEEK10_VPN_RESOURCE_OK
+VPN connected: handshake timestamp 1791785106
+interface: w10wg0
+  public key: y/3hMnFfgnDTucsUKqiIkJ5AR+Mk3c9kBUxlQBxUejs=
+  private key: (hidden)
+  listening port: 51820
+
+peer: 8McWVqIOvVUcrXkwW+QW23RkmE6ZGoPL67WbwmmhVho=
+  endpoint: 198.18.10.2:41696
+  allowed ips: 10.77.10.2/32
+  latest handshake: 2 seconds ago
+  transfer: 996 B received, 1020 B sent
+Protected resource over VPN: SUCCESS
+w10wg1           DOWN           <POINTOPOINT,NOARP> 
+curl: (7) Failed to connect to 10.77.10.1 port 18082 after 0 ms: Could not connect to server
+Protected resource after VPN disconnect: BLOCKED AS EXPECTED
+WEEK10_VPN_RESOURCE_OK
+VPN reconnected: protected resource available again
+=== FIREWALL RULES DURING VPN TEST ===
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 192.168.1.150 40000:40010/tcp on br-lab ALLOW IN    192.168.1.0/24            
+[ 2] 192.168.1.150 21/tcp on br-lab ALLOW IN    192.168.1.0/24            
+[ 3] 67/udp on br-lab           ALLOW IN    Anywhere                  
+[ 4] 192.168.1.150 53/tcp on br-lab ALLOW IN    192.168.1.0/24            
+[ 5] 192.168.1.150 53/udp on br-lab ALLOW IN    192.168.1.0/24            
+[ 6] 21/tcp                     DENY IN     Anywhere                  
+[ 7] 40000:40010/tcp            DENY IN     Anywhere                  
+[ 8] 22/tcp                     ALLOW IN    Anywhere                  
+[ 9] 80/tcp                     ALLOW IN    Anywhere                  
+[10] 198.18.10.1 51820/udp on w10under0 ALLOW IN    198.18.10.2               
+[11] 10.77.10.1 18082/tcp on w10wg0 ALLOW IN    10.77.10.2                
+[12] 21/tcp (v6)                DENY IN     Anywhere (v6)             
+[13] 40000:40010/tcp (v6)       DENY IN     Anywhere (v6)             
+[14] 22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+[15] 80/tcp (v6)                ALLOW IN    Anywhere (v6)             
+[16] 67/udp (v6) on br-lab      ALLOW IN    Anywhere (v6)             
+
+WEEK10_ALL_TESTS_PASSED
+=== CLEANUP OF TEMPORARY WEEK 10 RESOURCES ===
+Rule deleted
+Rule deleted
+Temporary interfaces, namespace, servers, firewall rules, and private keys removed.
+LAB_EXIT_CODE=0

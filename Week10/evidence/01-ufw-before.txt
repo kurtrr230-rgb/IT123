@@ -1,0 +1,22 @@
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+192.168.1.150 40000:40010/tcp on br-lab ALLOW IN    192.168.1.0/24            
+192.168.1.150 21/tcp on br-lab ALLOW IN    192.168.1.0/24            
+67/udp on br-lab           ALLOW IN    Anywhere                  
+192.168.1.150 53/tcp on br-lab ALLOW IN    192.168.1.0/24            
+192.168.1.150 53/udp on br-lab ALLOW IN    192.168.1.0/24            
+21/tcp                     DENY IN     Anywhere                  
+40000:40010/tcp            DENY IN     Anywhere                  
+22/tcp                     ALLOW IN    Anywhere                  
+80/tcp                     ALLOW IN    Anywhere                  
+21/tcp (v6)                DENY IN     Anywhere (v6)             
+40000:40010/tcp (v6)       DENY IN     Anywhere (v6)             
+22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+80/tcp (v6)                ALLOW IN    Anywhere (v6)             
+67/udp (v6) on br-lab      ALLOW IN    Anywhere (v6)             
+

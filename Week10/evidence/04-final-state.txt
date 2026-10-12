@@ -1,0 +1,18 @@
+Mon Oct 12 06:07:32 AM UTC 2026
+UFW EXACT COMPARISON
+MATCH
+TEST NAMESPACE
+TEST INTERFACES
+Device "w10under0" does not exist.
+Device "w10wg0" does not exist.
+KEY DIRECTORY
+SERVICES
+active
+active
+active
+active
+active
+APACHE
+200
+WIREGUARD TOOL
+wireguard-tools v1.0.20250521 - https://git.zx2c4.com/wireguard-tools/
