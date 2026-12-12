@@ -37,3 +37,7 @@ The Windows-only guide was adapted to Ubuntu at the student's request. Scoped UF
 ## Week 13 - Virtualization and cloud computing
 
 - [Completed VirtualBox and AWS Ubuntu VM lab](Week13/README.md)
+
+## Troubleshooting Lab - Ubuntu application startup
+
+- [Diagnosis, fix, and before/after screenshots](TroubleshootingLab/README.md)
