@@ -1,0 +1,17 @@
+VirtualBox VM settings verified on 12 December 2026
+VM: ubuntu_server
+
+ostype="Ubuntu (64-bit)"
+memory=2048
+cpus=2
+VMState="running"
+VMStateChangeTime="2026-12-12T02:40:23.131000000"
+nic1="nat"
+Forwarding(0)="week10-ssh,tcp,127.0.0.1,2230,,22"
+Forwarding(1)="week7-http,tcp,127.0.0.1,8087,,80"
+
+Type:           normal (base)
+Storage format: VDI
+Format variant: dynamic default
+Capacity:       25600 MBytes
+Size on disk:   6038 MBytes

@@ -33,3 +33,7 @@ DNS, Apache, DHCP and encrypted FTP were configured and verified in the Ubuntu V
 - [Procedure and verification results](Week10/lab_notes.md)
 
 The Windows-only guide was adapted to Ubuntu at the student's request. Scoped UFW rules and an isolated WireGuard tunnel were tested, then the temporary lab network was removed. The VM's original firewall rules and services remain intact.
+
+## Week 13 - Virtualization and cloud computing
+
+- [Completed VirtualBox and AWS Ubuntu VM lab](Week13/README.md)
